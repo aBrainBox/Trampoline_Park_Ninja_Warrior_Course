@@ -5,8 +5,8 @@
 
 :root {
     /* Color Palette */
-    --primary-blue: #00f2ff;
-    --primary-orange: #ff5f00;
+    --primary-blue: #008ba3; /* Consistent premium brand blue for both modes */
+    --primary-orange: #8b5cf6; /* Redefined from orange (#ff5f00) to violet (#8b5cf6) to align with brand's blue-violet gradient */
     --accent-purple: #8b5cf6;
     --bg-dark: #0a0a0a;
     --bg-light: #ffffff;
@@ -14,7 +14,7 @@
     --text-dark: #1a1a1a;
     --glass-bg: rgba(255, 255, 255, 0.1);
     --glass-border: rgba(255, 255, 255, 0.2);
-    --shadow-neon: 0 0 20px rgba(0, 242, 255, 0.5);
+    --shadow-neon: 0 0 20px rgba(0, 139, 163, 0.3);
 
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -132,6 +132,7 @@ img {
     cursor: pointer;
     border: none;
     display: inline-block;
+    text-align: center;
     transition: var(--transition-smooth);
     font-size: 0.9rem;
     letter-spacing: 1px;
@@ -151,12 +152,12 @@ img {
 }
 
 .btn-secondary {
-    background: var(--primary-orange);
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
     color: white;
 }
 
 .btn-secondary:hover {
-    box-shadow: 0 0 25px var(--primary-orange);
+    box-shadow: 0 0 25px var(--primary-blue);
     transform: translateY(-3px);
 }
 
@@ -309,6 +310,16 @@ header.sticky {
     height: 100%;
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.6));
     z-index: 1;
+}
+
+/* Home 1 hero — dark overlay so the trampoline image is clearly visible */
+.hero-1 .hero-overlay {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 20, 40, 0.45) 60%,
+        rgba(0, 139, 163, 0.25) 100%
+    ) !important;
 }
 
 .hero-content {
@@ -789,6 +800,10 @@ footer {
         width: 100% !important;
         max-width: 280px !important;
     }
+
+    .elite-grid {
+        grid-template-columns: 1fr !important;
+    }
 }
 
 @media (max-width: 992px) {
@@ -820,6 +835,15 @@ footer {
 
     .elite-grid {
         grid-template-columns: 1fr !important;
+    }
+
+    .elite-row {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+
+    .elite-row > div {
+        order: initial !important;
     }
 
     .elite-block {
@@ -990,6 +1014,26 @@ body {
         grid-template-columns: 1fr;
         gap: 30px;
     }
+}
+
+/* ── About Safety Section Image Overlay ── */
+.safety-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+}
+
+.safety-img-heading {
+    color: #111111;
+}
+
+.safety-img-text {
+    color: #444444;
+}
+
+/* ── Pricing Card – stronger outline in light mode ── */
+.pricing-card {
+    border: 2px solid #c8c8c8 !important;
 }
 
 @media (max-width: 992px) {
@@ -1197,5 +1241,84 @@ body {
         right: 20px;
         width: 45px;
         height: 45px;
+    }
+}
+
+/* Testimonial Slider Styles */
+.testimonial-slide {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.testimonial-slide.active {
+    display: block;
+    opacity: 1;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--primary-blue);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+    padding: 0;
+    outline: none;
+}
+
+.slider-arrow.prev-slide {
+    left: 0;
+}
+
+.slider-arrow.next-slide {
+    right: 0;
+}
+
+body.dark-mode .slider-arrow {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--primary-blue);
+}
+
+.slider-arrow:hover {
+    background: var(--primary-blue) !important;
+    color: white !important;
+    border-color: var(--primary-blue) !important;
+}
+
+.slider-arrow.prev-slide:hover,
+.slider-arrow.next-slide:hover {
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+@media (max-width: 576px) {
+    .testimonial-slider-container {
+        padding: 0 45px !important;
+    }
+    .slider-arrow {
+        width: 35px !important;
+        height: 35px !important;
+    }
+}
+
+/* 1024px tablet landscape layout alignment correction */
+@media (max-width: 1024px) and (min-width: 993px) {
+    .services-recovery-section .grid {
+        gap: 40px !important;
+    }
+    .services-recovery-section .recovery-stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
     }
 }

@@ -31,7 +31,7 @@
             left: -10%;
             width: 120%;
             height: 120%;
-            background: url('assets/images/ninja-home1-hero.png') center/cover no-repeat;
+            background: url('assets/images/home1-her.png') center center/cover no-repeat;
             z-index: 0;
             animation: hero3DMove 20s infinite alternate ease-in-out;
             transform-style: preserve-3d;
@@ -39,23 +39,13 @@
         }
 
         @keyframes hero3DMove {
-            0% {
-                transform: translateZ(0) rotateX(0deg) rotateY(0deg) scale(1.1);
-            }
-            25% {
-                transform: translateZ(50px) rotateX(2deg) rotateY(2deg) scale(1.12);
-            }
-            50% {
-                transform: translateZ(100px) rotateX(-2deg) rotateY(4deg) scale(1.15);
-            }
-            75% {
-                transform: translateZ(50px) rotateX(2deg) rotateY(-2deg) scale(1.12);
-            }
-            100% {
-                transform: translateZ(0) rotateX(0deg) rotateY(0deg) scale(1.1);
-            }
+            0%   { transform: translateZ(0) rotateX(0deg) rotateY(0deg) scale(1.1); }
+            25%  { transform: translateZ(50px) rotateX(2deg) rotateY(2deg) scale(1.12); }
+            50%  { transform: translateZ(100px) rotateX(-2deg) rotateY(4deg) scale(1.15); }
+            75%  { transform: translateZ(50px) rotateX(2deg) rotateY(-2deg) scale(1.12); }
+            100% { transform: translateZ(0) rotateX(0deg) rotateY(0deg) scale(1.1); }
         }
-        
+
         .jump-zone-section { background: #f9f9f9; }
         .ninja-course-section { background: #ffffff; color: var(--text-dark); }
         .ninja-course-section .section-title h2 { color: var(--text-dark); }
@@ -79,6 +69,13 @@
             align-items: center;
         }
 
+        @media (max-width: 768px) {
+            .safety-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
         .cta-banner {
             background: linear-gradient(135deg, var(--accent-purple), var(--primary-blue));
             padding: 80px;
@@ -92,14 +89,16 @@
         .justify-center { justify-content: center; }
         .gap-20 { gap: 20px; }
 
-        /* Bright Mode Hero Text Visibility Fix */
-        body:not(.dark-mode) .hero-content h1 {
-            color: var(--text-dark) !important;
+        /* Hero text always white over the background image */
+        .hero-1 .hero-content h1 {
+            color: #ffffff !important;
             -webkit-text-fill-color: initial !important;
             background: none !important;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6), 0 4px 40px rgba(0, 0, 0, 0.4);
         }
-        body:not(.dark-mode) .hero-content p {
-            color: var(--text-dark) !important;
+        .hero-1 .hero-content p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
@@ -161,7 +160,7 @@
             <p class="reveal" style="font-size: 1.2rem; margin-bottom: 40px;">The ultimate premium adventure park for families and future ninja warriors.</p>
             <div class="flex justify-center gap-20 reveal">
                 <a href="pricing.html" class="btn btn-primary">Book Now</a>
-                <a href="services.html" class="btn btn-outline">Explore Park</a>
+                <a href="services.html" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.7);">Explore Park</a>
             </div>
         </div>
     </section>
@@ -173,8 +172,8 @@
                 <h2>Jump Zone Highlights</h2>
                 <p>Experience the thrill of our world-class trampoline arena.</p>
             </div>
-            <div class="card-grid grid-4" style="gap: 0;">
-                <div class="card reveal" style="border-radius: 0;">
+            <div class="card-grid grid-4">
+                <div class="card reveal">
                     <div class="card-img">
                         <img src="assets/images/Foam Pit Arena.png" alt="Foam Pit Arena">
                     </div>
@@ -184,7 +183,7 @@
                         <a href="services-details.html" class="btn btn-secondary">Learn More</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border-radius: 0;">
+                <div class="card reveal">
                     <div class="card-img">
                         <img src="assets/images/Slam Dunk Zone.png" alt="Slam Dunk Zone">
                     </div>
@@ -194,7 +193,7 @@
                         <a href="services-details.html" class="btn btn-secondary">Learn More</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border-radius: 0;">
+                <div class="card reveal">
                     <div class="card-img">
                         <img src="assets/images/Dodgeball Arena.png" alt="Dodgeball Arena">
                     </div>
@@ -204,7 +203,7 @@
                         <a href="services-details.html" class="btn btn-secondary">Learn More</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border-radius: 0;">
+                <div class="card reveal">
                     <div class="card-img">
                         <img src="assets/images/Free Jump Arena.png" alt="Free Jump Arena">
                     </div>
@@ -225,8 +224,8 @@
                 <h2>Ninja Warrior Course</h2>
                 <p>Test your strength, agility, and mental toughness.</p>
             </div>
-            <div class="card-grid grid-4" style="gap: 0;">
-                <div class="card reveal" style="background: #fff; color: var(--text-dark); border-radius: 0;">
+            <div class="card-grid grid-4">
+                <div class="card reveal" style="background: #fff; color: var(--text-dark);">
                     <div class="card-img" style="position: relative;">
                         <img src="assets/images/The Warped Wall.png" alt="The Warped Wall">
                         <span class="difficulty-badge">Hard</span>
@@ -237,7 +236,7 @@
                         <a href="services-details.html" class="btn btn-primary">Challenge Now</a>
                     </div>
                 </div>
-                <div class="card reveal" style="background: #fff; color: var(--text-dark); border-radius: 0;">
+                <div class="card reveal" style="background: #fff; color: var(--text-dark);">
                     <div class="card-img" style="position: relative;">
                         <img src="assets/images/Salmon Ladder.png" alt="Salmon Ladder">
                         <span class="difficulty-badge">Extreme</span>
@@ -248,7 +247,7 @@
                         <a href="services-details.html" class="btn btn-primary">Challenge Now</a>
                     </div>
                 </div>
-                <div class="card reveal" style="background: #fff; color: var(--text-dark); border-radius: 0;">
+                <div class="card reveal" style="background: #fff; color: var(--text-dark);">
                     <div class="card-img" style="position: relative;">
                         <img src="assets/images/Spider Wall.png" alt="Spider Wall">
                         <span class="difficulty-badge">Medium</span>
@@ -259,7 +258,7 @@
                         <a href="services-details.html" class="btn btn-primary">Challenge Now</a>
                     </div>
                 </div>
-                <div class="card reveal" style="background: #fff; color: var(--text-dark); border-radius: 0;">
+                <div class="card reveal" style="background: #fff; color: var(--text-dark);">
                     <div class="card-img" style="position: relative;">
                         <img src="assets/images/Balance Beam.png" alt="Balance Beam">
                         <span class="difficulty-badge">Easy</span>
@@ -276,62 +275,111 @@
 
     <!-- 4. Elite Experience & Amenities (Creative Section) -->
     <section class="section-padding elite-amenities-section" style="background: #ffffff; color: var(--text-dark); position: relative; overflow: hidden;">
-        <div class="background-text" style="position: absolute; top: 10%; left: 50%; transform: translateX(-50%); font-size: 15rem; font-weight: 900; color: rgba(0,0,0,0.03); z-index: 0; pointer-events: none; white-space: nowrap;">ADVENTURE</div>
+        <div class="background-text" style="position: absolute; top: 5%; left: 50%; transform: translateX(-50%); font-size: 15rem; font-weight: 900; color: rgba(0,0,0,0.03); z-index: 0; pointer-events: none; white-space: nowrap;">BEYOND</div>
         <div class="container" style="position: relative; z-index: 1;">
-            <div class="section-title">
+            <div class="section-title" style="margin-bottom: 80px;">
                 <h2 style="color: var(--text-dark);">Beyond the Bounce</h2>
                 <p style="color: var(--text-dark);">Experience premium comfort and elite training facilities.</p>
             </div>
             
-            <div class="elite-grid" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; margin-top: 50px;">
-                <!-- Large Feature Block -->
-                <div class="elite-block glass-card reveal" style="padding: 60px; height: 500px; display: flex; flex-direction: column; justify-content: center; border-left: 5px solid var(--primary-blue); position: relative; overflow: hidden;">
-                    <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0.4;">
-                        <source src="assets/images/ninja sky.mp4" type="video/mp4">
-                    </video>
-                    <span style="color: var(--primary-blue); font-weight: 800; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 20px;">01. VIP LOUNGE</span>
-                    <h3 style="font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2;">The Gravity <br><span style="color: var(--primary-blue);">Sky Lounge</span></h3>
-                    <p style="color: var(--text-dark); font-size: 1.1rem; margin-bottom: 30px; max-width: 500px;">Relax in our premium climate-controlled lounge with panoramic views of the entire arena. Featuring artisan coffee and high-speed Wi-Fi.</p>
-                    <div class="amenity-tags" style="display: flex; gap: 15px;">
-                        <span style="padding: 8px 15px; background: rgba(0, 242, 255, 0.1); border: 1px solid var(--primary-blue); border-radius: 5px; font-size: 0.8rem;">Panoramic View</span>
-                        <span style="padding: 8px 15px; background: rgba(0, 242, 255, 0.1); border: 1px solid var(--primary-blue); border-radius: 5px; font-size: 0.8rem;">Elite Catering</span>
+            <div class="elite-showcase" style="display: flex; flex-direction: column; gap: 100px;">
+                
+                <!-- Feature 1: VIP Lounge (Left: Video, Right: Text) -->
+                <div class="elite-row" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;">
+                    <div class="reveal" style="position: relative; border-radius: 30px; overflow: hidden; height: 400px; box-shadow: 0 20px 40px rgba(0, 139, 163, 0.15);">
+                        <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                            <source src="assets/images/ninja sky.mp4" type="video/mp4">
+                        </video>
+                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);"></div>
                     </div>
-                </div>
-
-                <!-- Small Vertical Block -->
-                <div class="elite-block glass-card reveal" style="padding: 0 0 40px 0; border-top: 5px solid var(--primary-orange); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;">
-                    <div style="width: 100%; height: 200px; overflow: hidden; margin-bottom: 25px;">
-                        <img src="assets/images/Elite Academy2.png" alt="Elite Academy" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
-                    </div>
-                    <div style="padding: 0 40px;">
-                        <span style="color: var(--primary-orange); font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 20px; display: block;">02. PRO TRAINING</span>
-                        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Elite Academy</h3>
-                        <p style="color: var(--text-dark); margin-bottom: 25px;">Master the art of flight with our certified ninja coaches. Personalized training programs for all skill levels.</p>
-                        <a href="courses.html" class="btn btn-outline" style="border-color: var(--primary-orange); color: var(--primary-orange); width: 100%;">Join Academy</a>
-                    </div>
-                </div>
-
-                <!-- Second Row (Inverse) -->
-                <div class="elite-block glass-card reveal" style="padding: 0 0 40px 0; border-bottom: 5px solid var(--accent-purple); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;">
-                    <div style="width: 100%; height: 200px; overflow: hidden; margin-bottom: 25px;">
-                        <img src="assets/images/Cryo-Zone.png" alt="Cryo-Zone" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
-                    </div>
-                    <div style="padding: 0 40px;">
-                        <span style="color: var(--accent-purple); font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 20px; display: block;">03. RECOVERY</span>
-                        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Cryo-Zone</h3>
-                        <p style="color: var(--text-dark); margin-bottom: 25px;">Optimize your performance with our state-of-the-art recovery systems, designed for the elite athlete.</p>
-                        <ul style="color: #777; font-size: 0.9rem; list-style: none; padding: 0;">
-                            <li style="margin-bottom: 10px;">• Hydro-therapy Sessions</li>
-                            <li style="margin-bottom: 10px;">• Sports Massage Therapy</li>
+                    <div class="reveal">
+                        <span style="color: var(--primary-blue); font-weight: 800; letter-spacing: 3px; font-size: 0.85rem; text-transform: uppercase;">01. VIP Experience</span>
+                        <h3 style="font-size: 2.5rem; margin: 15px 0; line-height: 1.2; color: var(--text-dark);">The Gravity <span style="color: var(--primary-blue);">Sky Lounge</span></h3>
+                        <p style="color: #666; font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">Relax in our premium climate-controlled lounge with panoramic views of the entire arena. Crafted for families and parents, featuring artisan coffee, private catering, and high-speed Wi-Fi.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 500;">
+                                <span style="color: var(--primary-blue); font-size: 1.2rem;">✓</span> Panoramic Arena Overlook
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                                <span style="color: var(--primary-blue); font-size: 1.2rem;">✓</span> Private ASTM Certified Workspace
+                            </li>
                         </ul>
+                        <a href="pricing.html" class="btn btn-outline" style="padding: 12px 35px;">Book VIP Lounge</a>
                     </div>
                 </div>
 
-                <div class="elite-block glass-card reveal" style="padding: 60px; height: 400px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(0, 242, 255, 0.05)); border: 1px solid rgba(0,0,0,0.05);">
-                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Ready for the <br>Next Level?</h3>
-                    <p style="color: var(--text-dark); margin-bottom: 30px;">Become a member today and unlock exclusive access to all zones and premium lounges.</p>
-                    <a href="pricing.html" class="btn btn-primary">EXPLORE</a>
+                <!-- Feature 2: Pro Training (Left: Text, Right: Image) -->
+                <div class="elite-row" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center;">
+                    <div class="reveal" style="order: 1;">
+                        <span style="color: var(--accent-purple); font-weight: 800; letter-spacing: 3px; font-size: 0.85rem; text-transform: uppercase;">02. Professional Coaching</span>
+                        <h3 style="font-size: 2.5rem; margin: 15px 0; line-height: 1.2; color: var(--text-dark);">Elite Warrior <span style="color: var(--accent-purple);">Academy</span></h3>
+                        <p style="color: #666; font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">Master the art of movement with our certified ASTM ninja coaches. Personalized, goal-oriented training programs designed to build confidence, power, and perfect obstacle execution.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 500;">
+                                <span style="color: var(--accent-purple); font-size: 1.2rem;">✓</span> 1-on-1 Certified Coaching
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                                <span style="color: var(--accent-purple); font-size: 1.2rem;">✓</span> Progression Badges & Milestones
+                            </li>
+                        </ul>
+                        <a href="courses.html" class="btn btn-outline" style="padding: 12px 35px; border-color: var(--accent-purple); color: var(--accent-purple);">Join Academy</a>
+                    </div>
+                    <div class="reveal" style="position: relative; order: 2;">
+                        <div class="decorative-border" style="position: absolute; width: 100px; height: 100px; top: -15px; right: -15px; border-top: 5px solid var(--accent-purple); border-right: 5px solid var(--accent-purple); z-index: 0;"></div>
+                        <div style="position: relative; border-radius: 30px; overflow: hidden; height: 400px; box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15); z-index: 1;">
+                            <img src="assets/images/Elite Academy2.png" alt="Elite Academy" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Feature 3: Recovery (Left: Image, Right: Text) -->
+                <div class="elite-row" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;">
+                    <div class="reveal" style="position: relative;">
+                        <div class="decorative-border" style="position: absolute; width: 100px; height: 100px; bottom: -15px; left: -15px; border-bottom: 5px solid var(--accent-purple); border-left: 5px solid var(--accent-purple); z-index: 0;"></div>
+                        <div style="position: relative; border-radius: 30px; overflow: hidden; height: 400px; box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15); z-index: 1;">
+                            <img src="assets/images/Cryo-Zone.png" alt="Cryo-Zone Recovery" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                        </div>
+                    </div>
+                    <div class="reveal">
+                        <span style="color: var(--accent-purple); font-weight: 800; letter-spacing: 3px; font-size: 0.85rem; text-transform: uppercase;">03. Advanced Recovery</span>
+                        <h3 style="font-size: 2.5rem; margin: 15px 0; line-height: 1.2; color: var(--text-dark);">State-of-the-Art <span style="color: var(--accent-purple);">Cryo-Zone</span></h3>
+                        <p style="color: #666; font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">Optimize your performance and prevent fatigue. Our cutting-edge recovery system features ASTM-certified sports hydro-therapy, advanced massage tables, and cryotherapy chambers.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 500;">
+                                <span style="color: var(--accent-purple); font-size: 1.2rem;">✓</span> Cryo-chamber Recovery Sessions
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                                <span style="color: var(--accent-purple); font-size: 1.2rem;">✓</span> Professional Sports Massage Specialists
+                            </li>
+                        </ul>
+                        <a href="services-details.html" class="btn btn-outline" style="padding: 12px 35px; border-color: var(--accent-purple); color: var(--accent-purple);">Explore Recovery</a>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Membership (Left: Text, Right: Image) -->
+                <div class="elite-row" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center;">
+                    <div class="reveal" style="order: 1;">
+                        <span style="color: var(--primary-blue); font-weight: 800; letter-spacing: 3px; font-size: 0.85rem; text-transform: uppercase;">04. Exclusive Access</span>
+                        <h3 style="font-size: 2.5rem; margin: 15px 0; line-height: 1.2; color: var(--text-dark);">Warrior Squad <span style="color: var(--primary-blue);">Memberships</span></h3>
+                        <p style="color: #666; font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">Level up your adventure. Unlock unlimited access to all trampoline and ninja zones, priority online bookings, member-only midnight sessions, and full VIP Sky Lounge privileges.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 500;">
+                                <span style="color: var(--primary-blue); font-size: 1.2rem;">✓</span> Unlimited Access to All Zones
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                                <span style="color: var(--primary-blue); font-size: 1.2rem;">✓</span> Exclusive Midnight Session Invites
+                            </li>
+                        </ul>
+                        <a href="pricing.html" class="btn btn-primary" style="padding: 12px 40px;">Become a Member</a>
+                    </div>
+                    <div class="reveal" style="position: relative; order: 2;">
+                        <div class="decorative-border" style="position: absolute; width: 100px; height: 100px; bottom: -15px; right: -15px; border-bottom: 5px solid var(--primary-blue); border-right: 5px solid var(--primary-blue); z-index: 0;"></div>
+                        <div style="position: relative; border-radius: 30px; overflow: hidden; height: 400px; box-shadow: 0 20px 40px rgba(0, 139, 163, 0.15); z-index: 1;">
+                            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop" alt="Warrior Membership" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -341,7 +389,7 @@
         <div class="container">
             <div class="safety-grid">
                 <div class="reveal">
-                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop" alt="Safety" style="border-radius: 30px; box-shadow: 20px 20px 0 var(--primary-blue);">
+                    <img src="assets/images/safety-trainer.png" alt="Certified safety trainer supervising jumpers at our trampoline park" style="border-radius: 30px; box-shadow: 20px 20px 0 var(--primary-blue); width: 100%; object-fit: cover;">
                 </div>
                 <div class="reveal">
                     <h2 style="font-size: 2.5rem; margin-bottom: 25px;">Safety is Our <br><span style="color: var(--primary-orange);">Top Priority</span></h2>
@@ -375,12 +423,27 @@
             <div class="section-title">
                 <h2>What Our Warriors Say</h2>
             </div>
-            <div class="testimonial-slider reveal" style="text-align: center; max-width: 800px; margin: 0 auto;">
-                <div class="testimonial-slide active">
-                    <p style="font-size: 1.4rem; font-style: italic; margin-bottom: 20px;">"Best birthday party ever! The staff was incredibly helpful and the kids had a blast on the ninja course."</p>
-                    <h4 style="color: var(--primary-orange);">- Sarah J., Parent</h4>
+            <div class="testimonial-slider-container" style="position: relative; max-width: 900px; margin: 0 auto; padding: 0 60px;">
+                <button class="slider-arrow prev-slide" aria-label="Previous Slide">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="testimonial-slider reveal" style="text-align: center;">
+                    <div class="testimonial-slide active">
+                        <p style="font-size: 1.4rem; font-style: italic; margin-bottom: 20px;">"Best birthday party ever! The staff was incredibly helpful and the kids had a blast on the ninja course."</p>
+                        <h4 style="color: var(--primary-orange);">- Sarah J., Parent</h4>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p style="font-size: 1.4rem; font-style: italic; margin-bottom: 20px;">"The ASTM-certified ninja coaches here are world-class. My core strength and agility have reached a level I never thought possible!"</p>
+                        <h4 style="color: var(--primary-orange);">- Marcus K., Athlete</h4>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p style="font-size: 1.4rem; font-style: italic; margin-bottom: 20px;">"I love relaxing in the premium climate-controlled Sky Lounge while my kids master their skills. It's clean, luxurious, and highly structured."</p>
+                        <h4 style="color: var(--primary-orange);">- Jessica L., Parent</h4>
+                    </div>
                 </div>
-                <!-- Additional slides would be here -->
+                <button class="slider-arrow next-slide" aria-label="Next Slide">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
             </div>
 
             <div class="cta-banner reveal">

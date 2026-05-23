@@ -22,7 +22,11 @@
     <style>
         /* Home 2 Specific Styles */
         .hero-2 {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/ninja-warrior.png') center/cover no-repeat;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/images/ninja-warrior.png') center/cover no-repeat;
+        }
+
+        body.dark-mode .hero-2 {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/images/ninja-warrior.png') center/cover no-repeat;
         }
 
         .stats-section {
@@ -83,7 +87,7 @@
         .membership-card.featured {
             border-color: var(--primary-orange);
             transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
         }
 
         .booking-preview {
@@ -229,7 +233,6 @@
 
     <!-- 1. Premium Hero Slider -->
     <section class="hero hero-2">
-        <div class="hero-overlay" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));"></div>
         <div class="hero-content" style="text-align: center; margin: 0 auto;">
             <h1 class="reveal" style="font-size: 5rem;">ELITE TRAINING.<br><span
                     style="color: var(--primary-orange); -webkit-text-fill-color: initial;">MASTER THE FLOW.</span></h1>
@@ -275,8 +278,8 @@
                 <h2>Elite Warrior Programs</h2>
                 <p>Structured training for every skill level, from beginner to pro.</p>
             </div>
-            <div class="card-grid grid-4" style="gap: 0;">
-                <div class="card reveal" style="border: none; background: #fdfdfd; border-radius: 0;">
+            <div class="card-grid grid-4">
+                <div class="card reveal" style="border: none; background: #fdfdfd;">
                     <div class="card-img">
                         <img src="assets/images/Junior Ninjas.png" alt="Junior Ninjas">
                     </div>
@@ -287,7 +290,7 @@
                         <a href="services-details.html" class="btn btn-outline">Join Program</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border: none; background: #fdfdfd; border-radius: 0;">
+                <div class="card reveal" style="border: none; background: #fdfdfd;">
                     <div class="card-img">
                         <img src="assets/images/Teen Challengers.png" alt="Teen Challengers">
                     </div>
@@ -298,7 +301,7 @@
                         <a href="services-details.html" class="btn btn-outline">Join Program</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border: none; background: #fdfdfd; border-radius: 0;">
+                <div class="card reveal" style="border: none; background: #fdfdfd;">
                     <div class="card-img">
                         <img src="assets/images/Pro Warrior Academy.png" alt="Pro Warrior Academy">
                     </div>
@@ -309,7 +312,7 @@
                         <a href="services-details.html" class="btn btn-outline">Join Program</a>
                     </div>
                 </div>
-                <div class="card reveal" style="border: none; background: #fdfdfd; border-radius: 0;">
+                <div class="card reveal" style="border: none; background: #fdfdfd;">
                     <div class="card-img">
                         <img src="assets/images/Ninja Bootcamp.png" alt="Ninja Bootcamp">
                     </div>
@@ -399,7 +402,7 @@
                 <!-- Step 2 -->
                 <div class="reveal" style="flex: 1; text-align: center; position: relative; z-index: 1;">
                     <div
-                        style="width: 100px; height: 100px; background: #ffffff; color: var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 900; margin: 0 auto 30px; border: 4px solid var(--primary-orange); box-shadow: 0 0 30px rgba(255, 95, 0, 0.1);">
+                        style="width: 100px; height: 100px; background: #ffffff; color: var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 900; margin: 0 auto 30px; border: 4px solid var(--primary-orange); box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);">
                         2</div>
                     <h3 style="margin-bottom: 15px;">Engage</h3>
                     <p style="color: #666; font-size: 0.95rem;">Master the obstacles with guided tips from our on-floor
@@ -557,7 +560,7 @@
                         </div>
                         <p style="color: var(--text-dark); font-size: 1.1rem; margin-top: 10px;">Active Professional Trainers</p>
                     </div>
-                    <a href="courses.html" class="btn btn-primary" style="width: 100%; padding: 20px;">Join the Live
+                    <a href="courses.html" class="btn btn-primary" style="width: 100%; padding: 20px; text-align: center;">Join the Live
                         Session</a>
                 </div>
             </div>

@@ -100,11 +100,11 @@ body.dark-mode .theme-switch:hover {
 }
 
 /* Typography Consistency */
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4,
-body.dark-mode .section-title h2 {
+body.dark-mode h1:not(.hero h1):not(.hero-content h1):not([style*="color"]),
+body.dark-mode h2:not([style*="color"]),
+body.dark-mode h3:not([style*="color"]),
+body.dark-mode h4:not([style*="color"]),
+body.dark-mode .section-title h2:not([style*="color"]) {
     color: #ffffff !important;
 }
 
@@ -113,7 +113,7 @@ body.dark-mode .auth-logo h2 {
 }
 
 body.dark-mode p:not(.force-white),
-body.dark-mode span:not(.btn):not(.course-tag):not(.logo-text):not(.force-cyan):not(.force-white) {
+body.dark-mode span:not(.btn):not(.course-tag):not(.logo-text):not(.force-cyan):not(.force-white):not([style*="color"]) {
     color: #cccccc !important;
 }
 
@@ -169,8 +169,7 @@ body.dark-mode .hero-overlay {
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)) !important;
 }
 
-body.dark-mode .hero-content p,
-body.dark-mode .hero-content h1 {
+body.dark-mode .hero-content p {
     color: #ffffff !important;
 }
 
@@ -203,4 +202,28 @@ body.dark-mode .logo span,
 body.dark-mode .footer-logo span,
 body.dark-mode .logo-text {
     color: var(--primary-blue) !important;
+}
+
+/* ── About Safety Section – dark mode image overlay fix ── */
+body.dark-mode .safety-img-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%) !important;
+}
+
+body.dark-mode .safety-img-heading {
+    color: #ffffff !important;
+}
+
+body.dark-mode .safety-img-text {
+    color: #cccccc !important;
+}
+
+/* ── Pricing Cards – soft border in dark mode, strong border in light mode is in style.css ── */
+body.dark-mode .pricing-card {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Restore the featured Warrior card orange border in dark mode */
+body.dark-mode .pricing-card[style*="border-color"] {
+    border-color: var(--primary-orange) !important;
+    border-width: 2px !important;
 }

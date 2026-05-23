@@ -125,7 +125,7 @@
         }
 
         .form-options a {
-            color: var(--primary-orange);
+            color: var(--primary-blue);
         }
 
         .auth-btn {
@@ -197,6 +197,7 @@
         .password-toggle {
             position: absolute;
             right: 15px;
+            left: auto;
             cursor: pointer;
             color: #888;
             transition: var(--transition-smooth);
@@ -207,6 +208,19 @@
 
         .password-toggle:hover {
             color: var(--primary-blue);
+        }
+
+        /* RTL fix: move toggle icon to left side */
+        [dir="rtl"] .password-toggle {
+            right: auto;
+            left: 15px;
+        }
+
+        /* RTL fix: shift input padding so text stays clear of the icon */
+        [dir="rtl"] .password-wrapper input[type="password"],
+        [dir="rtl"] .password-wrapper input[type="text"] {
+            padding-right: 15px;
+            padding-left: 45px;
         }
 
         .auth-page-actions {

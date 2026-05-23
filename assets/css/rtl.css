@@ -1,28 +1,40 @@
-/* RTL Support Overrides */
+/* 
+    Trampoline Park & Ninja Warrior Course - RTL Overrides
+    Version: 1.0
+    Ensures seamless right-to-left alignment, symmetry, and spacing across all components.
+*/
+
 [dir="rtl"] {
     direction: rtl;
     text-align: right;
 }
 
+/* --- Header / Navigation --- */
 [dir="rtl"] .nav-links {
-    margin-left: 0;
-    margin-right: auto;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
-[dir="rtl"] .logo {
-    flex-direction: row-reverse;
+[dir="rtl"] .nav-actions {
+    margin-right: 25px !important;
+    margin-left: 0 !important;
 }
 
 [dir="rtl"] .btn {
     letter-spacing: 0;
 }
 
-[dir="rtl"] .footer-grid {
-    text-align: right;
+[dir="rtl"] .nav-links a::after {
+    left: auto;
+    right: 0;
 }
 
-[dir="rtl"] .social-icons {
-    justify-content: flex-start;
+/* --- Section Layouts --- */
+[dir="rtl"] .text-center,
+[dir="rtl"] .section-title,
+[dir="rtl"] .hero-content,
+[dir="rtl"] .cta-banner {
+    text-align: center !important;
 }
 
 [dir="rtl"] .section-title h2::after {
@@ -31,11 +43,83 @@
     transform: translateX(50%);
 }
 
-[dir="rtl"] .nav-links a::after {
-    left: auto;
-    right: 0;
+[dir="rtl"] .difficulty-badge {
+    right: auto !important;
+    left: 20px !important;
 }
 
+/* --- Absolute Graphics & Dropshadows --- */
+[dir="rtl"] img[style*="box-shadow: 20px 20px"] {
+    box-shadow: -20px 20px 0 var(--primary-blue) !important;
+}
+
+[dir="rtl"] .course-mastery-section div[style*="right: -50px"] {
+    right: auto !important;
+    left: -50px !important;
+    transform: rotate(10deg) !important;
+}
+
+/* --- Card Alignments --- */
 [dir="rtl"] .card-body {
     text-align: right;
+}
+
+[dir="rtl"] .recovery-stats-grid > div {
+    border-left: none !important;
+    border-right: 4px solid var(--primary-blue) !important;
+}
+
+/* --- Slider Navigation Arrows --- */
+[dir="rtl"] .slider-arrow.prev-slide {
+    left: auto !important;
+    right: 0 !important;
+}
+
+[dir="rtl"] .slider-arrow.next-slide {
+    right: auto !important;
+    left: 0 !important;
+}
+
+[dir="rtl"] .slider-arrow svg {
+    transform: rotate(180deg) !important;
+}
+
+[dir="rtl"] .slider-arrow.prev-slide:hover,
+[dir="rtl"] .slider-arrow.next-slide:hover {
+    transform: translateY(-50%) scale(1.1) rotate(180deg) !important;
+}
+
+/* --- Timeline Component (About Page) --- */
+[dir="rtl"] .timeline-item.left {
+    left: auto !important;
+    right: 0 !important;
+}
+
+[dir="rtl"] .timeline-item.right {
+    left: auto !important;
+    right: 50% !important;
+}
+
+[dir="rtl"] .timeline-item.left::after {
+    right: auto !important;
+    left: -17px !important;
+}
+
+[dir="rtl"] .timeline-item.right::after {
+    left: auto !important;
+    right: -16px !important;
+}
+
+/* --- Footer --- */
+[dir="rtl"] .footer-grid {
+    text-align: right;
+}
+
+[dir="rtl"] .social-icons {
+    justify-content: flex-start;
+}
+
+[dir="rtl"] .footer-links ul li a:hover {
+    padding-left: 0;
+    padding-right: 5px;
 }

@@ -117,20 +117,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Testimonial Slider (Basic) ---
+    // --- Testimonial Slider (Enhanced) ---
     const slides = document.querySelectorAll('.testimonial-slide');
+    const prevBtn = document.querySelector('.prev-slide');
+    const nextBtn = document.querySelector('.next-slide');
     let currentSlide = 0;
+    let slideInterval;
 
     const showSlide = (n) => {
         slides.forEach(s => s.classList.remove('active'));
-        slides[n].classList.add('active');
+        if (slides[n]) {
+            slides[n].classList.add('active');
+        }
+    };
+
+    const nextSlide = () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    };
+
+    const prevSlide = () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    };
+
+    const startSlideShow = () => {
+        slideInterval = setInterval(nextSlide, 5000);
+    };
+
+    const resetSlideShow = () => {
+        clearInterval(slideInterval);
+        startSlideShow();
     };
 
     if (slides.length > 0) {
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
-        }, 5000);
+        startSlideShow();
+
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetSlideShow();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetSlideShow();
+            });
+        }
     }
     // --- Back to Top Button ---
     const backToTop = document.querySelector('.back-to-top');
