@@ -18,7 +18,8 @@
     <style>
         .hero-services {
             background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('assets/images/service-hero.png') center/cover no-repeat;
-            height: 60vh;
+            height: 500px;
+            min-height: 500px;
         }
 
         .faq-container {
@@ -115,8 +116,8 @@
     <section class="hero hero-services">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="reveal">OUR SERVICES</h1>
-            <p class="reveal" style="font-size: 1.2rem;">Professional adventure services for every age and skill level.</p>
+            <h1 class="reveal">DISCOVER PREMIUM ATTRACTIONS</h1>
+            <p class="reveal" style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Explore our sprawling complex of cutting-edge trampoline zones, gravity-defying ninja courses, and elite recovery facilities designed to challenge and thrill warriors of every age and skill level.</p>
         </div>
     </section>
 
@@ -277,7 +278,7 @@
                         </svg>
                         <span class="force-cyan">TRAMPOLINE</span>
                     </div>
-                    <p style="color: #aaa; margin-bottom: 25px;">The world's premier destination for family fun, fitness, and elite ninja obstacle training. Experience the adventure of a lifetime.</p>
+                    <p style="color: #aaa; margin-bottom: 25px;">The premier destination for family fun, fitness, and elite ninja training.</p>
                     <div class="social-icons">
                         <a href="#" aria-label="Facebook">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
@@ -315,11 +316,13 @@
                 <div class="footer-links">
                     <h4>Opening Hours</h4>
                     <ul>
-                        <li style="color: #aaa; display: flex; justify-content: space-between;"><span>Mon - Thu:</span> <span>10am - 9pm</span></li>
-                        <li style="color: #aaa; display: flex; justify-content: space-between;"><span>Fri - Sat:</span> <span>9am - 11pm</span></li>
-                        <li style="color: #aaa; display: flex; justify-content: space-between;"><span>Sunday:</span> <span>9am - 8pm</span></li>
+                        <li style="color: #aaa; display: grid; grid-template-columns: 100px 1fr; gap: 5px;"><span>Mon - Thu:</span> <span>10am - 9pm</span></li>
+                        <li style="color: #aaa; display: grid; grid-template-columns: 100px 1fr; gap: 5px;"><span>Fri - Sat:</span> <span>9am - 11pm</span></li>
+                        <li style="color: #aaa; display: grid; grid-template-columns: 100px 1fr; gap: 5px; margin-bottom: 0 !important;"><span>Sunday:</span> <span>9am - 8pm</span></li>
                     </ul>
-                    <h4 style="margin-top: 30px;">Newsletter</h4>
+                </div>
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
                     <form>
                         <input type="email" placeholder="Email">
                         <button class="btn btn-primary">Go</button>
@@ -341,3 +344,5 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+

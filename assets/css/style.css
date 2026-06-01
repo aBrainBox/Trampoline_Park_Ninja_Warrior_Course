@@ -435,8 +435,8 @@ footer {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr;
-    gap: 50px;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    gap: 30px;
     margin-bottom: 50px;
 }
 
@@ -456,8 +456,17 @@ footer {
     color: var(--primary-orange);
 }
 
+.footer-links ul {
+    margin-bottom: 0;
+}
+
 .footer-links ul li {
     margin-bottom: 15px;
+}
+
+.footer-links ul li a {
+    color: #aaa !important;
+    font-weight: 400 !important;
 }
 
 .footer-links ul li a:hover {
@@ -784,6 +793,13 @@ footer {
         display: flex;
         justify-content: center;
         gap: 10px;
+    }
+
+    .footer-links:nth-child(4) ul li {
+        display: grid !important;
+        grid-template-columns: 100px auto !important;
+        justify-content: center !important;
+        text-align: left !important;
     }
 
     .footer-bottom {
